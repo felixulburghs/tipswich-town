@@ -76,8 +76,29 @@
         { "speler": 25, "assist": null }
       ],
       "assists": [99, 13, 57, 57, 10] },
-    { "datum": "2026-11-17", "uur": "19:00", "tegenstander": "ZVC Joow", "thuis": false, "locatie": "Sportodroom Boutersem", "uitslag": null },
-    { "datum": "2026-11-22", "uur": "17:00", "tegenstander": "Tranquilos en Casa FC", "thuis": false, "locatie": "Bart Swings Herent", "uitslag": null },
+    { "datum": "2026-11-17", "uur": "19:00", "tegenstander": "ZVC Joow", "thuis": false, "locatie": "Sportodroom Boutersem", "uitslag": { "wij": 5, "zij": 8 },
+      "doelpunten": [
+        { "speler": 57, "assist": null },
+        { "speler": 57, "assist": null },
+        { "speler": 57, "assist": null },
+        { "speler": 2, "assist": null }
+      ],
+      "assists": [99] },
+    { "datum": "2026-11-22", "uur": "17:00", "tegenstander": "Tranquilos en Casa FC", "thuis": false, "locatie": "Bart Swings Herent", "uitslag": { "wij": 13, "zij": 4 },
+      "doelpunten": [
+        { "speler": 25, "assist": null },
+        { "speler": 10, "assist": null },
+        { "speler": 77, "assist": 25 },
+        { "speler": 77, "assist": 57 },
+        { "speler": "S. Ector", "assist": 57 },
+        { "speler": 57, "assist": 25 },
+        { "speler": 57, "assist": null },
+        { "speler": "S. Ector", "assist": 57 },
+        { "speler": "S. Ector", "assist": null },
+        { "speler": 57, "assist": 77 },
+        { "speler": 57, "assist": 77 },
+        { "speler": 57, "assist": null }
+      ] },
     { "datum": "2026-12-04", "uur": "22:00", "tegenstander": "FC Brackelona", "thuis": true, "locatie": "GBS De Stip Linden", "uitslag": null },
     { "datum": "2026-12-18", "uur": "22:00", "tegenstander": "Amigo Forest", "thuis": true, "locatie": "GBS De Stip Linden", "uitslag": null },
     { "datum": "2027-01-14", "uur": "21:00", "tegenstander": "Stella United", "thuis": false, "locatie": "Sportschuur Holsbeek", "uitslag": null },
