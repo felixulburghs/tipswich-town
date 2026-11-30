@@ -59,9 +59,23 @@ export function googleAgendaUrl(match: Match): string {
   return `https://calendar.google.com/calendar/render?${params}`
 }
 
-export function maakIcs(match: Match): string {
+function vevent(match: Match, nuUtc: string): string[] {
   if (!match.datum || !match.uur) throw new Error(`Match tegen ${match.tegenstander} heeft geen datum of uur`)
-  const titel = titelVan(match)
+  return [
+    'BEGIN:VEVENT',
+    `UID:${match.datum}-${match.tegenstander.replace(/\W/g, '')}@tipswich-town`,
+    `DTSTAMP:${nuUtc}`,
+    `DTSTART;TZID=Europe/Brussels:${icsTijd(match.datum, match.uur)}`,
+    `DTEND;TZID=Europe/Brussels:${icsTijd(match.datum, match.uur, MATCHDUUR_MINUTEN)}`,
+    `SUMMARY:${escape(titelVan(match))}`,
+    `LOCATION:${escape(match.locatie)}`,
+    'DESCRIPTION:UP THE TIPS!',
+    'END:VEVENT',
+  ]
+}
+
+/** Eén .ics met één of meer matchen (zelfde UID per match, dus opnieuw importeren maakt geen dubbels). */
+export function maakIcs(lijst: Match[]): string {
   const nuUtc = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'
   return [
     'BEGIN:VCALENDAR',
@@ -69,26 +83,18 @@ export function maakIcs(match: Match): string {
     'PRODID:-//Tipswich Town//Speelschema//NL',
     'CALSCALE:GREGORIAN',
     ...TIJDZONE_BRUSSEL,
-    'BEGIN:VEVENT',
-    `UID:${match.datum}-${match.tegenstander.replace(/\W/g, '')}@tipswich-town`,
-    `DTSTAMP:${nuUtc}`,
-    `DTSTART;TZID=Europe/Brussels:${icsTijd(match.datum, match.uur)}`,
-    `DTEND;TZID=Europe/Brussels:${icsTijd(match.datum, match.uur, MATCHDUUR_MINUTEN)}`,
-    `SUMMARY:${escape(titel)}`,
-    `LOCATION:${escape(match.locatie)}`,
-    'DESCRIPTION:UP THE TIPS!',
-    'END:VEVENT',
+    ...lijst.flatMap((m) => vevent(m, nuUtc)),
     'END:VCALENDAR',
   ].join('\r\n')
 }
 
 /** Laat de browser het .ics-bestand downloaden; de gsm biedt dan aan om het in de agenda te zetten. */
-export function downloadIcs(match: Match) {
-  const blob = new Blob([maakIcs(match)], { type: 'text/calendar;charset=utf-8' })
+export function downloadIcs(lijst: Match[], bestandsnaam: string) {
+  const blob = new Blob([maakIcs(lijst)], { type: 'text/calendar;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `tipswich-${match.datum}.ics`
+  link.download = bestandsnaam
   link.click()
   URL.revokeObjectURL(url)
 }

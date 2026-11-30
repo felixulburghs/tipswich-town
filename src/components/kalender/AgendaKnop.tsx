@@ -65,7 +65,7 @@ export function AgendaKnop({ match }: { match: Match }) {
             <button
               type="button"
               onClick={() => {
-                downloadIcs(match)
+                downloadIcs([match], `tipswich-${match.datum}.ics`)
                 setOpen(false)
               }}
               className={`${pil} text-tekst ring-tekst/40 hover:bg-tekst/10`}
@@ -93,5 +93,28 @@ export function AgendaKnop({ match }: { match: Match }) {
         )}
       </AnimatePresence>
     </div>
+  )
+}
+
+/**
+ * "Alle matchen in mijn agenda": één .ics met alle nog te spelen matchen.
+ * Google Agenda kan via een link maar één afspraak tegelijk toevoegen, dus hier altijd het bestand.
+ */
+export function AlleMatchenAgendaKnop({ matchen }: { matchen: Match[] }) {
+  const komend = matchen.filter((m) => m.uitslag === null && m.datum && m.uur)
+  if (komend.length === 0) return null
+
+  return (
+    <button
+      type="button"
+      onClick={() => downloadIcs(komend, 'tipswich-speelschema.ics')}
+      className={`${pil} bg-tekst text-navy-950 ring-tekst hover:bg-tekst/90`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="size-4">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
+      </svg>
+      Alle {komend.length} matchen in mijn agenda
+    </button>
   )
 }

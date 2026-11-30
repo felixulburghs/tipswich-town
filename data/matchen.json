@@ -77,6 +77,7 @@
       ],
       "assists": [99, 13, 57, 57, 10] },
     { "datum": "2026-11-17", "uur": "19:00", "tegenstander": "ZVC Joow", "thuis": false, "locatie": "Sportodroom Boutersem", "uitslag": { "wij": 5, "zij": 8 },
+      "selectie": [2, 99, 13, 25, 19, 77, 57],
       "doelpunten": [
         { "speler": 57, "assist": null },
         { "speler": 57, "assist": null },
@@ -85,6 +86,7 @@
       ],
       "assists": [99] },
     { "datum": "2026-11-22", "uur": "17:00", "tegenstander": "Tranquilos en Casa FC", "thuis": false, "locatie": "Bart Swings Herent", "uitslag": { "wij": 13, "zij": 4 },
+      "selectie": [10, 25, 13, 77],
       "doelpunten": [
         { "speler": 25, "assist": null },
         { "speler": 10, "assist": null },
