@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Countdown } from '../components/Countdown'
-import { AlleMatchenAgendaKnop } from '../components/kalender/AgendaKnop'
 import { FilterTabs, type Filter } from '../components/kalender/FilterTabs'
 import { MaandGroep } from '../components/kalender/MaandGroep'
 import { SeizoensBalk } from '../components/kalender/SeizoensBalk'
@@ -44,10 +43,6 @@ export function Kalender() {
             <Countdown match={volgende} />
           </div>
         )}
-
-        <div className="mt-8">
-          <AlleMatchenAgendaKnop matchen={matchen} />
-        </div>
 
         <div className="mt-10 border-b border-lijn">
           <FilterTabs actief={filter} kies={setFilter} />
