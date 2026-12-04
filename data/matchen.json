@@ -76,7 +76,8 @@
         { "speler": 25, "assist": null }
       ],
       "assists": [99, 13, 57, 57, 10] },
-    { "datum": "2026-11-17", "uur": "19:00", "tegenstander": "ZVC Joow", "thuis": false, "locatie": "Sportodroom Boutersem", "uitslag": { "wij": 5, "zij": 8 },
+    { "datum": "2026-11-17", "uur": "19:00", "tegenstander": "ZVC Joow", "thuis": false, "locatie": "Sportodroom Boutersem", "uitslag": { "wij": 6, "zij": 3 } },
+    { "datum": "2026-11-22", "uur": "17:00", "tegenstander": "Tranquilos en Casa FC", "thuis": false, "locatie": "Bart Swings Herent", "uitslag": { "wij": 5, "zij": 8 },
       "selectie": [2, 99, 13, 25, 19, 77, 57],
       "doelpunten": [
         { "speler": 57, "assist": null },
@@ -85,7 +86,7 @@
         { "speler": 2, "assist": null }
       ],
       "assists": [99] },
-    { "datum": "2026-11-22", "uur": "17:00", "tegenstander": "Tranquilos en Casa FC", "thuis": false, "locatie": "Bart Swings Herent", "uitslag": { "wij": 13, "zij": 4 },
+    { "datum": "2026-11-27", "uur": "22:00", "tegenstander": "FC Laagvliet", "thuis": false, "locatie": "Sportcomplex Heverlee", "uitslag": { "wij": 13, "zij": 4 },
       "selectie": [10, 25, 13, 77],
       "doelpunten": [
         { "speler": 25, "assist": null },
@@ -106,7 +107,6 @@
     { "datum": "2027-01-14", "uur": "21:00", "tegenstander": "Stella United", "thuis": false, "locatie": "Sportschuur Holsbeek", "uitslag": null },
     { "datum": "2027-01-22", "uur": "20:00", "tegenstander": "De Foempers", "thuis": false, "locatie": "Sportschuur Holsbeek", "uitslag": null },
     { "datum": "2027-01-29", "uur": "22:00", "tegenstander": "Stella United", "thuis": true, "locatie": "GBS De Stip Linden", "uitslag": null },
-    { "datum": "2027-02-05", "uur": "22:00", "tegenstander": "FC Laagvliet", "thuis": false, "locatie": "Sportschuur Holsbeek", "uitslag": null },
     { "datum": "2027-02-12", "uur": "22:00", "tegenstander": "L'équipe", "thuis": true, "locatie": "GBS De Stip Linden", "uitslag": null },
     { "datum": "2027-02-26", "uur": "22:00", "tegenstander": "FC Boeziness", "thuis": true, "locatie": "GBS De Stip Linden", "uitslag": null },
     { "datum": "2027-03-03", "uur": "21:00", "tegenstander": "Caradona '86", "thuis": false, "locatie": "Sportodroom Boutersem", "uitslag": null },
